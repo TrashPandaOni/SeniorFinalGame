@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://b3fmlth6tq4qy"]
+
+[ext_resource type="Theme" uid="uid://dn8f71twvmrxe" path="res://Themes/LabelAndUITheme.tres" id="1_bejvp"]
+[ext_resource type="Script" uid="uid://bljnkn3asc4yr" path="res://Scripts/pause_menu.gd" id="1_tio56"]
+[ext_resource type="Theme" uid="uid://e27moq4i484i" path="res://Themes/ButtonsAndSliders.tres" id="2_tio56"]
+
+[node name="PauseMenu" type="CanvasLayer" unique_id=105938907]
+layer = 10
+script = ExtResource("1_tio56")
+
+[node name="Dim" type="ColorRect" parent="." unique_id=1777832547]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -640.0
+offset_top = -538.0
+offset_right = 584.0
+offset_bottom = 308.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+color = Color(0, 0, 0, 0.3764706)
+
+[node name="CenterContainer" type="CenterContainer" parent="Dim" unique_id=439586387]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -358.0625
+offset_top = -206.125
+offset_right = 358.0625
+offset_bottom = 206.125
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Dim/CenterContainer" unique_id=1813594719]
+layout_mode = 2
+
+[node name="Pause" type="Label" parent="Dim/CenterContainer/VBoxContainer" unique_id=2001782577]
+layout_mode = 2
+theme = ExtResource("1_bejvp")
+theme_override_font_sizes/font_size = 64
+text = "Paused!"
+
+[node name="Resume" type="Button" parent="Dim/CenterContainer/VBoxContainer" unique_id=399510415]
+unique_name_in_owner = true
+layout_mode = 2
+theme = ExtResource("2_tio56")
+theme_override_font_sizes/font_size = 64
+text = "Resume"
+
+[node name="Quit" type="Button" parent="Dim/CenterContainer/VBoxContainer" unique_id=1586051692]
+unique_name_in_owner = true
+layout_mode = 2
+theme = ExtResource("2_tio56")
+theme_override_font_sizes/font_size = 64
+text = "Quit"

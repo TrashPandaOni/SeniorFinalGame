@@ -1,0 +1,283 @@
+[gd_scene format=3 uid="uid://bk5d5a628uew6"]
+
+[ext_resource type="Theme" uid="uid://coohqpjm1555x" path="res://Themes/Containers.tres" id="1_28flt"]
+[ext_resource type="Theme" uid="uid://cjwxgqqlqbeo8" path="res://Themes/padding.tres" id="1_48xlc"]
+[ext_resource type="Script" uid="uid://4wsxt315xvmw" path="res://Scripts/MainMenu.gd" id="1_xg7my"]
+[ext_resource type="PackedScene" uid="uid://rsp0e5a4o6ht" path="res://Scenes/Levels/level_1.tscn" id="2_wmo1h"]
+[ext_resource type="Theme" uid="uid://e27moq4i484i" path="res://Themes/ButtonsAndSliders.tres" id="3_1ehe0"]
+
+[node name="MainMenu" type="Control" unique_id=1637959464]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_xg7my")
+level_scenes = Dictionary[String, PackedScene]({
+"Level1": ExtResource("2_wmo1h")
+})
+metadata/_edit_use_anchors_ = true
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=620670487]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.19962078, 0.22052187, 0.24665138, 1)
+
+[node name="MainMenu" type="PanelContainer" parent="." unique_id=118896218]
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_right = 496.0
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MainMenu" unique_id=251215755]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MainMenu/VBoxContainer" unique_id=1522910502]
+layout_mode = 2
+theme_override_font_sizes/font_size = 64
+text = "Game Name"
+horizontal_alignment = 1
+
+[node name="HSeparator3" type="HSeparator" parent="MainMenu/VBoxContainer" unique_id=1179273477]
+layout_mode = 2
+theme = ExtResource("1_48xlc")
+
+[node name="GridContainer" type="GridContainer" parent="MainMenu" unique_id=1848305914]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme = ExtResource("1_28flt")
+theme_override_constants/v_separation = 75
+
+[node name="LevelSelect" type="Button" parent="MainMenu/GridContainer" unique_id=1939034402]
+custom_maximum_size = Vector2(400, 200)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 64
+text = "Level Select"
+
+[node name="Options" type="Button" parent="MainMenu/GridContainer" unique_id=826850223]
+custom_maximum_size = Vector2(400, 200)
+layout_mode = 2
+theme_override_font_sizes/font_size = 64
+text = "Options
+"
+
+[node name="Quit" type="Button" parent="MainMenu/GridContainer" unique_id=1564958359]
+custom_maximum_size = Vector2(400, 200)
+layout_mode = 2
+theme_override_font_sizes/font_size = 64
+action_mode = 0
+text = "Quit"
+
+[node name="Profile" type="Button" parent="." unique_id=676643814]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -126.0
+offset_bottom = 53.0
+grow_horizontal = 0
+theme_override_font_sizes/font_size = 32
+text = "Profile:"
+
+[node name="options" type="PanelContainer" parent="." unique_id=887087844]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -460.0
+offset_top = -540.0
+offset_right = 960.0
+offset_bottom = 540.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="options" unique_id=1025898470]
+layout_mode = 2
+
+[node name="GridVolume" type="GridContainer" parent="options/VBoxContainer" unique_id=847442186]
+layout_mode = 2
+columns = 2
+
+[node name="Volume" type="Label" parent="options/VBoxContainer/GridVolume" unique_id=931226677]
+layout_mode = 2
+theme_override_font_sizes/font_size = 64
+text = "Volume:"
+
+[node name="VolumePercent" type="Label" parent="options/VBoxContainer/GridVolume" unique_id=1632884496]
+layout_mode = 2
+theme_override_font_sizes/font_size = 64
+text = "50%"
+
+[node name="VolumeSlider" type="HSlider" parent="options/VBoxContainer" unique_id=1309384676]
+layout_mode = 2
+theme = ExtResource("3_1ehe0")
+value = 50.0
+rounded = true
+tick_count = 5
+ticks_position = 3
+
+[node name="GridMute" type="GridContainer" parent="options/VBoxContainer" unique_id=748139302]
+layout_mode = 2
+columns = 2
+
+[node name="Mute" type="Label" parent="options/VBoxContainer/GridMute" unique_id=556667998]
+layout_mode = 2
+theme_override_font_sizes/font_size = 64
+text = "Mute:"
+
+[node name="MarginContainer" type="MarginContainer" parent="options/VBoxContainer/GridMute" unique_id=1544421707]
+layout_mode = 2
+theme_override_constants/margin_top = 16
+
+[node name="MuteCheck" type="CheckButton" parent="options/VBoxContainer/GridMute/MarginContainer" unique_id=100383291]
+layout_mode = 2
+theme = ExtResource("3_1ehe0")
+
+[node name="GridRes" type="GridContainer" parent="options/VBoxContainer" unique_id=1558009252]
+layout_mode = 2
+offset_transform_enabled = true
+theme_override_constants/h_separation = -3
+columns = 2
+
+[node name="Resolution" type="Label" parent="options/VBoxContainer/GridRes" unique_id=976945312]
+layout_mode = 2
+theme_override_font_sizes/font_size = 64
+text = "Resolution:"
+
+[node name="MarginContainer" type="MarginContainer" parent="options/VBoxContainer/GridRes" unique_id=248478376]
+layout_mode = 2
+theme_override_constants/margin_top = 12
+
+[node name="resolutionButton" type="OptionButton" parent="options/VBoxContainer/GridRes/MarginContainer" unique_id=1781779868]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 46
+alignment = 1
+selected = 8
+allow_reselect = true
+item_count = 13
+popup/item_0/text = "640x480"
+popup/item_0/id = 0
+popup/item_1/text = "1280x720"
+popup/item_1/id = 1
+popup/item_2/text = "1280x800"
+popup/item_2/id = 2
+popup/item_3/text = "1280x960"
+popup/item_3/id = 3
+popup/item_4/text = "1366x768"
+popup/item_4/id = 4
+popup/item_5/text = "1440x900"
+popup/item_5/id = 5
+popup/item_6/text = "1600x900"
+popup/item_6/id = 6
+popup/item_7/text = "1680x1050"
+popup/item_7/id = 7
+popup/item_8/text = "1920x1080"
+popup/item_8/id = 8
+popup/item_9/text = "1792x1344"
+popup/item_9/id = 9
+popup/item_10/text = "1856x1392"
+popup/item_10/id = 10
+popup/item_11/text = "2048x1152"
+popup/item_11/id = 11
+popup/item_12/text = "2560x1440"
+popup/item_12/id = 12
+
+[node name="levels" type="PanelContainer" parent="." unique_id=276881378]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 500.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="levels" unique_id=480678161]
+layout_mode = 2
+
+[node name="tutorial" type="Label" parent="levels/VBoxContainer" unique_id=160021073]
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_font_sizes/font_size = 64
+text = "Tutorial "
+horizontal_alignment = 1
+
+[node name="HSeparator3" type="HSeparator" parent="levels/VBoxContainer" unique_id=1882999565]
+layout_mode = 2
+theme = ExtResource("1_48xlc")
+
+[node name="tutorialholder" type="GridContainer" parent="levels/VBoxContainer" unique_id=1552275656]
+layout_mode = 2
+
+[node name="tutorialLevel" type="Button" parent="levels/VBoxContainer/tutorialholder" unique_id=167764637]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Tutorial"
+icon_alignment = 1
+vertical_icon_alignment = 0
+
+[node name="Beginning" type="Label" parent="levels/VBoxContainer" unique_id=684629950]
+layout_mode = 2
+theme_override_font_sizes/font_size = 64
+text = "The Beginning "
+horizontal_alignment = 1
+
+[node name="HSeparator4" type="HSeparator" parent="levels/VBoxContainer" unique_id=755408941]
+layout_mode = 2
+theme = ExtResource("1_48xlc")
+
+[node name="beginningLevels" type="GridContainer" parent="levels/VBoxContainer" unique_id=1287913345]
+layout_mode = 2
+theme_override_constants/h_separation = 211
+columns = 5
+
+[node name="Level1" type="Button" parent="levels/VBoxContainer/beginningLevels" unique_id=1428605548]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Level 1"
+icon_alignment = 1
+vertical_icon_alignment = 0
+
+[node name="Level2" type="Button" parent="levels/VBoxContainer/beginningLevels" unique_id=1576769100]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Level 2"
+icon_alignment = 1
+vertical_icon_alignment = 0
+
+[node name="Level3" type="Button" parent="levels/VBoxContainer/beginningLevels" unique_id=1123665889]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Level 3"
+icon_alignment = 1
+vertical_icon_alignment = 0
+
+[node name="Level4" type="Button" parent="levels/VBoxContainer/beginningLevels" unique_id=2036940305]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Level 4"
+icon_alignment = 1
+vertical_icon_alignment = 0
+
+[node name="Level5" type="Button" parent="levels/VBoxContainer/beginningLevels" unique_id=1049322779]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Level 5"
+icon_alignment = 1
+vertical_icon_alignment = 0
+
+[connection signal="pressed" from="MainMenu/GridContainer/Options" to="MainMenu/GridContainer/Options" method="_on_pressed"]
+[connection signal="pressed" from="MainMenu/GridContainer/Quit" to="MainMenu/GridContainer/Quit" method="_on_pressed"]

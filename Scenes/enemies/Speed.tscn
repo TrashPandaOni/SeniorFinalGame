@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://bykkjql14lbem"]
+
+[ext_resource type="Script" uid="uid://c5umnh0b24dst" path="res://Scripts/EnemyScriptTemp.gd" id="1_gs8g6"]
+[ext_resource type="Texture2D" uid="uid://gw1ec7ondbro" path="res://Assets/enemySprites/SpeedEnemy.png" id="2_qp5xr"]
+[ext_resource type="Theme" uid="uid://dbaxd6kwu8hlx" path="res://Themes/healthbars.tres" id="3_6qvej"]
+
+[node name="Enemy" type="CharacterBody2D" unique_id=409993881]
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("1_gs8g6")
+speed = 150.0
+max_hp = 20
+reward = 15
+special = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1606078160]
+texture = ExtResource("2_qp5xr")
+
+[node name="hitBox" type="CollisionPolygon2D" parent="." unique_id=2129321275]
+polygon = PackedVector2Array(-16, 17, -16, -17, 18, 0)
+
+[node name="Health" type="ProgressBar" parent="." unique_id=587809024]
+offset_left = -16.0
+offset_top = 16.0
+offset_right = 16.0
+offset_bottom = 20.0
+theme = ExtResource("3_6qvej")
+value = 100.0
+show_percentage = false

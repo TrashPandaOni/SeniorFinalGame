@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://c2ulc6easxtru"]
+
+[ext_resource type="Texture2D" uid="uid://br6s7uiugpt55" path="res://Assets/enemySprites/greenEnemy.png" id="1_f52ca"]
+[ext_resource type="Script" uid="uid://c5umnh0b24dst" path="res://Scripts/EnemyScriptTemp.gd" id="1_pn2iq"]
+[ext_resource type="Theme" uid="uid://dbaxd6kwu8hlx" path="res://Themes/healthbars.tres" id="2_dilrp"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_cjfl7"]
+radius = 16.0
+
+[node name="Enemy" type="CharacterBody2D" unique_id=409993881]
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("1_pn2iq")
+special = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1606078160]
+texture = ExtResource("1_f52ca")
+
+[node name="hitBox" type="CollisionShape2D" parent="." unique_id=1164950710]
+shape = SubResource("CircleShape2D_cjfl7")
+
+[node name="Health" type="ProgressBar" parent="." unique_id=587809024]
+offset_left = -16.0
+offset_top = 15.0
+offset_right = 16.0
+offset_bottom = 19.0
+theme = ExtResource("2_dilrp")
+value = 100.0
+show_percentage = false

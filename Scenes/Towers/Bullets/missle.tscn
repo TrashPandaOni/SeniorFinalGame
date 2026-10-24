@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://kkgok3nw8mj5"]
+
+[ext_resource type="Script" uid="uid://s7meo7lmg3df" path="res://Scripts/BulletScript.gd" id="1_37ccg"]
+[ext_resource type="Texture2D" uid="uid://dy4oewq23qjop" path="res://Assets/Towers/Bullets/SecondTry/BulletMissleResize.png" id="2_37ccg"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_awyy6"]
+
+[node name="Missle" type="Area2D" unique_id=1348770208]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_37ccg")
+
+[node name="theBullet" type="Sprite2D" parent="." unique_id=594502965]
+scale = Vector2(0.125, 0.125)
+texture = ExtResource("2_37ccg")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1530126194]
+scale = Vector2(0.15, 0.15)
+shape = SubResource("RectangleShape2D_awyy6")

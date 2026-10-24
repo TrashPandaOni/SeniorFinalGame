@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://b6erm1kj0eskc"]
+
+[ext_resource type="Script" uid="uid://c7ebv5aqfckct" path="res://Scripts/TowerScriptTemplate.gd" id="1_ivhje"]
+[ext_resource type="Texture2D" uid="uid://dkjlw53btqld0" path="res://Assets/Towers/TowerBasicFinal.png" id="1_lb1f7"]
+[ext_resource type="PackedScene" uid="uid://bi4mt7nvu7sov" path="res://Scenes/Towers/Bullets/basic_bullet.tscn" id="2_utj2l"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_n1hfj"]
+radius = 96.332756
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_n1hfj"]
+size = Vector2(1, 1)
+
+[node name="BasicTower" type="Node2D" unique_id=1165499002]
+script = ExtResource("1_ivhje")
+tower_name = "Basic"
+tower_bullet = ExtResource("2_utj2l")
+bullet_count = 1
+pierce = 0
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=758224119]
+texture = ExtResource("1_lb1f7")
+
+[node name="Range" type="Area2D" parent="." unique_id=1636931461]
+collision_layer = 0
+collision_mask = 2
+
+[node name="RangeCollision" type="CollisionShape2D" parent="Range" unique_id=1414833982]
+shape = SubResource("CircleShape2D_n1hfj")
+
+[node name="ClickArea" type="Area2D" parent="." unique_id=896004962]
+scale = Vector2(64, 64)
+
+[node name="Clickable" type="CollisionShape2D" parent="ClickArea" unique_id=618551656]
+shape = SubResource("RectangleShape2D_n1hfj")
+
+[node name="ShotTimer" type="Timer" parent="." unique_id=2074861634]
+wait_time = 1.2

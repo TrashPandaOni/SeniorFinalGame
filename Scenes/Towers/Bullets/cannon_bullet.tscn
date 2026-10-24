@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://njaqf4ujni20"]
+
+[ext_resource type="Script" uid="uid://s7meo7lmg3df" path="res://Scripts/BulletScript.gd" id="1_h4pc5"]
+[ext_resource type="Texture2D" uid="uid://8alhj3pjr8ao" path="res://Assets/Towers/Bullets/SecondTry/BulletCannonResize.png" id="2_h4pc5"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_n1hfj"]
+size = Vector2(10, 10)
+
+[node name="CannonBullet" type="Area2D" unique_id=1348770208]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_h4pc5")
+
+[node name="theBullet" type="Sprite2D" parent="." unique_id=594502965]
+scale = Vector2(0.125, 0.125)
+texture = ExtResource("2_h4pc5")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1530126194]
+scale = Vector2(0.25, 0.25)
+shape = SubResource("RectangleShape2D_n1hfj")

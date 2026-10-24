@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://d1ylmvctyi25q"]
+
+[ext_resource type="Script" uid="uid://c7ebv5aqfckct" path="res://Scripts/TowerScriptTemplate.gd" id="1_78vd6"]
+[ext_resource type="Texture2D" uid="uid://dy3cfuchx44sw" path="res://Assets/Towers/TowerCannon.png" id="1_gtcxe"]
+[ext_resource type="PackedScene" uid="uid://njaqf4ujni20" path="res://Scenes/Towers/Bullets/cannon_bullet.tscn" id="2_ejtuk"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_78vd6"]
+radius = 96.332756
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ejtuk"]
+size = Vector2(1, 1)
+
+[node name="CannonTower" type="Node2D" unique_id=1256137224]
+script = ExtResource("1_78vd6")
+tower_name = "Cannon"
+tower_bullet = ExtResource("2_ejtuk")
+dmg = 20
+atkspeed = 2.5
+bullet_count = 1
+spread = 0
+pierce = 0
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=406739252]
+texture = ExtResource("1_gtcxe")
+
+[node name="Range" type="Area2D" parent="." unique_id=731183766]
+collision_layer = 0
+collision_mask = 2
+
+[node name="RangeCollision" type="CollisionShape2D" parent="Range" unique_id=604092964]
+shape = SubResource("CircleShape2D_78vd6")
+
+[node name="ClickArea" type="Area2D" parent="." unique_id=2129433104]
+scale = Vector2(64, 64)
+
+[node name="Clickable" type="CollisionShape2D" parent="ClickArea" unique_id=891386876]
+shape = SubResource("RectangleShape2D_ejtuk")
+
+[node name="ShotTimer" type="Timer" parent="." unique_id=1594519810]
+wait_time = 0.5

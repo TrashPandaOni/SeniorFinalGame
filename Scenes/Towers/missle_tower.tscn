@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://0g3nmxf4ij2l"]
+
+[ext_resource type="Script" uid="uid://c7ebv5aqfckct" path="res://Scripts/TowerScriptTemplate.gd" id="1_nnn6r"]
+[ext_resource type="Texture2D" uid="uid://ssgytdhhyaae" path="res://Assets/Towers/MissleTower.png" id="2_ndex1"]
+[ext_resource type="PackedScene" uid="uid://kkgok3nw8mj5" path="res://Scenes/Towers/Bullets/missle.tscn" id="2_ratk3"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_n1hfj"]
+radius = 96.332756
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ndex1"]
+size = Vector2(1, 1)
+
+[node name="MissleTower" type="Node2D" unique_id=1165499002]
+script = ExtResource("1_nnn6r")
+tower_name = "Missle"
+tower_bullet = ExtResource("2_ratk3")
+dmg = 50
+atkspeed = 5.0
+bullet_count = 1
+pierce = 0
+upgrade_range = false
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=758224119]
+texture = ExtResource("2_ndex1")
+
+[node name="Range" type="Area2D" parent="." unique_id=1636931461]
+collision_layer = 0
+collision_mask = 2
+
+[node name="RangeCollision" type="CollisionShape2D" parent="Range" unique_id=1414833982]
+shape = SubResource("CircleShape2D_n1hfj")
+
+[node name="ShotTimer" type="Timer" parent="." unique_id=2074861634]
+wait_time = 1.2
+
+[node name="ClickArea" type="Area2D" parent="." unique_id=1717942833]
+scale = Vector2(64, 64)
+
+[node name="Clickable" type="CollisionShape2D" parent="ClickArea" unique_id=356834020]
+shape = SubResource("RectangleShape2D_ndex1")

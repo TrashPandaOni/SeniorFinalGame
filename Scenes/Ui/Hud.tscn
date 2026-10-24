@@ -1,0 +1,302 @@
+[gd_scene format=3 uid="uid://bytb11o7t6ai4"]
+
+[ext_resource type="Script" uid="uid://cgmrqryvf8eoq" path="res://Scripts/hud.gd" id="1_1quqb"]
+[ext_resource type="Theme" uid="uid://b13vm5w70mklq" path="res://Themes/Panels.tres" id="1_8vcfy"]
+[ext_resource type="Theme" uid="uid://coohqpjm1555x" path="res://Themes/Containers.tres" id="2_3jfbl"]
+[ext_resource type="Theme" uid="uid://dn8f71twvmrxe" path="res://Themes/LabelAndUITheme.tres" id="2_puttd"]
+[ext_resource type="Theme" uid="uid://cjwxgqqlqbeo8" path="res://Themes/padding.tres" id="4_3j5vs"]
+[ext_resource type="Texture2D" uid="uid://b0g0re4abkitu" path="res://Assets/UiElements/startArrow.png" id="5_1qgh2"]
+[ext_resource type="Texture2D" uid="uid://dkjlw53btqld0" path="res://Assets/Towers/TowerBasicFinal.png" id="5_ykiq8"]
+[ext_resource type="Texture2D" uid="uid://dy3cfuchx44sw" path="res://Assets/Towers/TowerCannon.png" id="6_rhayu"]
+[ext_resource type="Texture2D" uid="uid://bq1jle6bk4w6i" path="res://Assets/Towers/TowerSpread.png" id="7_eb1wh"]
+[ext_resource type="Texture2D" uid="uid://2tgqtrinemho" path="res://Assets/Towers/lightingTower.png" id="8_ncsae"]
+[ext_resource type="Texture2D" uid="uid://d0qeq47dgr2x4" path="res://Assets/Towers/freezeTower.png" id="9_7uxn7"]
+[ext_resource type="Texture2D" uid="uid://ssgytdhhyaae" path="res://Assets/Towers/MissleTower.png" id="10_eb1wh"]
+[ext_resource type="Texture2D" uid="uid://cenuefh6ajr3n" path="res://Assets/Towers/DmgUp.png" id="11_8eavf"]
+[ext_resource type="Texture2D" uid="uid://u0eircldobn3" path="res://Assets/Towers/RngUp.png" id="12_1qgh2"]
+[ext_resource type="Texture2D" uid="uid://e8p2stlt1lwr" path="res://Assets/Towers/MonUp.png" id="13_2ss2x"]
+[ext_resource type="Theme" uid="uid://e27moq4i484i" path="res://Themes/ButtonsAndSliders.tres" id="15_2ss2x"]
+
+[node name="HUD" type="CanvasLayer" unique_id=909976192]
+script = ExtResource("1_1quqb")
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=857482972]
+
+[node name="PlayerInformation" type="PanelContainer" parent="UI" unique_id=2083702941]
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_right = 320.0
+grow_vertical = 2
+theme = ExtResource("1_8vcfy")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/PlayerInformation" unique_id=72739990]
+layout_mode = 2
+offset_transform_enabled = true
+theme = ExtResource("2_3jfbl")
+
+[node name="Wave" type="Label" parent="UI/PlayerInformation/VBoxContainer" unique_id=1837923643]
+unique_name_in_owner = true
+layout_mode = 2
+offset_transform_enabled = true
+theme = ExtResource("2_puttd")
+text = "Wave: 0 / 0"
+
+[node name="TheStandardSeparator4" type="HSeparator" parent="UI/PlayerInformation/VBoxContainer" unique_id=1939393725]
+layout_mode = 2
+theme = ExtResource("4_3j5vs")
+
+[node name="Health" type="Label" parent="UI/PlayerInformation/VBoxContainer" unique_id=1521997398]
+unique_name_in_owner = true
+layout_mode = 2
+theme = ExtResource("2_puttd")
+text = "Health: 20"
+
+[node name="TheStandardSeparator3" type="HSeparator" parent="UI/PlayerInformation/VBoxContainer" unique_id=1398823132]
+layout_mode = 2
+theme = ExtResource("4_3j5vs")
+
+[node name="Cash" type="Label" parent="UI/PlayerInformation/VBoxContainer" unique_id=1781831524]
+unique_name_in_owner = true
+layout_mode = 2
+theme = ExtResource("2_puttd")
+text = "Cash: 200"
+
+[node name="SP" type="Label" parent="UI/PlayerInformation/VBoxContainer" unique_id=736443233]
+unique_name_in_owner = true
+layout_mode = 2
+theme = ExtResource("2_puttd")
+text = "SP: 0"
+
+[node name="TheStandardSeparator2" type="HSeparator" parent="UI/PlayerInformation/VBoxContainer" unique_id=884744584]
+layout_mode = 2
+theme = ExtResource("4_3j5vs")
+
+[node name="Interest" type="Label" parent="UI/PlayerInformation/VBoxContainer" unique_id=1988995592]
+layout_mode = 2
+theme = ExtResource("2_puttd")
+text = "Interest: 1%"
+
+[node name="TheStandardSeparator" type="HSeparator" parent="UI/PlayerInformation/VBoxContainer" unique_id=1517277349]
+layout_mode = 2
+theme = ExtResource("4_3j5vs")
+
+[node name="GridContainer" type="GridContainer" parent="UI/PlayerInformation/VBoxContainer" unique_id=1460422185]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 10
+
+[node name="WaveStart" type="Button" parent="UI/PlayerInformation/VBoxContainer/GridContainer" unique_id=2089144695]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/h_separation = 11
+theme_override_font_sizes/font_size = 64
+text = "Start!"
+icon = ExtResource("5_1qgh2")
+alignment = 0
+
+[node name="Autowave" type="CheckBox" parent="UI/PlayerInformation/VBoxContainer/GridContainer" unique_id=1704603665]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/h_separation = 15
+theme_override_font_sizes/font_size = 32
+text = "Auto
+"
+expand_icon = true
+
+[node name="WaveInformation" type="PanelContainer" parent="UI" unique_id=811370123]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 320.0
+offset_top = -232.0
+offset_right = -320.0
+offset_bottom = -1.0
+grow_horizontal = 2
+grow_vertical = 0
+theme = ExtResource("1_8vcfy")
+
+[node name="HBoxWaves" type="HBoxContainer" parent="UI/WaveInformation" unique_id=790768882]
+layout_mode = 2
+offset_transform_enabled = true
+theme = ExtResource("2_3jfbl")
+
+[node name="GridWaves" type="GridContainer" parent="UI/WaveInformation/HBoxWaves" unique_id=447397478]
+layout_mode = 2
+
+[node name="Waves" type="Label" parent="UI/WaveInformation/HBoxWaves/GridWaves" unique_id=1626878807]
+unique_name_in_owner = true
+layout_mode = 2
+offset_transform_position = Vector2(320, -103)
+theme = ExtResource("2_puttd")
+text = "Wave Information: "
+
+[node name="EnemiesInWave" type="HBoxContainer" parent="UI/WaveInformation/HBoxWaves" unique_id=1103381151]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="TowerInformation" type="PanelContainer" parent="UI" unique_id=922316522]
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -320.0
+grow_horizontal = 0
+grow_vertical = 2
+theme = ExtResource("1_8vcfy")
+
+[node name="TowerContainer" type="VBoxContainer" parent="UI/TowerInformation" unique_id=407982436]
+layout_mode = 2
+
+[node name="Towers" type="Label" parent="UI/TowerInformation/TowerContainer" unique_id=203218170]
+layout_mode = 2
+theme = ExtResource("2_puttd")
+text = "Towers"
+horizontal_alignment = 1
+
+[node name="TheStandardSeparator" type="HSeparator" parent="UI/TowerInformation/TowerContainer" unique_id=1554217107]
+layout_mode = 2
+theme = ExtResource("4_3j5vs")
+
+[node name="GridTowers" type="GridContainer" parent="UI/TowerInformation/TowerContainer" unique_id=1749762832]
+unique_name_in_owner = true
+layout_mode = 2
+theme = ExtResource("2_3jfbl")
+columns = 3
+
+[node name="Basic" type="Button" parent="UI/TowerInformation/TowerContainer/GridTowers" unique_id=1056339343]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "[B]asic
+$100"
+icon = ExtResource("5_ykiq8")
+icon_alignment = 1
+vertical_icon_alignment = 0
+
+[node name="Cannon" type="Button" parent="UI/TowerInformation/TowerContainer/GridTowers" unique_id=2022837310]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "[C]annon
+$200"
+icon = ExtResource("6_rhayu")
+icon_alignment = 1
+vertical_icon_alignment = 0
+
+[node name="Spread" type="Button" parent="UI/TowerInformation/TowerContainer/GridTowers" unique_id=140542212]
+layout_mode = 2
+text = "[S]pread
+$250"
+icon = ExtResource("7_eb1wh")
+icon_alignment = 1
+vertical_icon_alignment = 0
+
+[node name="Lighting" type="Button" parent="UI/TowerInformation/TowerContainer/GridTowers" unique_id=10414225]
+layout_mode = 2
+text = "[L]ighting
+$275"
+icon = ExtResource("8_ncsae")
+icon_alignment = 1
+vertical_icon_alignment = 0
+
+[node name="Freeze" type="Button" parent="UI/TowerInformation/TowerContainer/GridTowers" unique_id=1498685544]
+layout_mode = 2
+text = " [F]reeze
+$75"
+icon = ExtResource("9_7uxn7")
+icon_alignment = 1
+vertical_icon_alignment = 0
+
+[node name="Missle" type="Button" parent="UI/TowerInformation/TowerContainer/GridTowers" unique_id=1727339128]
+layout_mode = 2
+text = "[M]issle
+$300"
+icon = ExtResource("10_eb1wh")
+icon_alignment = 1
+vertical_icon_alignment = 0
+
+[node name="buffsHeader" type="VBoxContainer" parent="UI/TowerInformation/TowerContainer" unique_id=1065271776]
+layout_mode = 2
+theme_override_constants/separation = -51
+
+[node name="Buffs" type="Label" parent="UI/TowerInformation/TowerContainer/buffsHeader" unique_id=233134000]
+layout_mode = 2
+size_flags_horizontal = 4
+theme = ExtResource("2_puttd")
+text = "Buffs
+ "
+horizontal_alignment = 1
+justification_flags = 35
+
+[node name="TheStandardSeparator" type="HSeparator" parent="UI/TowerInformation/TowerContainer/buffsHeader" unique_id=2105251943]
+layout_mode = 2
+offset_transform_enabled = true
+theme = ExtResource("4_3j5vs")
+
+[node name="GridBuffs" type="GridContainer" parent="UI/TowerInformation/TowerContainer" unique_id=1069034643]
+layout_mode = 2
+theme = ExtResource("2_3jfbl")
+columns = 3
+
+[node name="Damage" type="Button" parent="UI/TowerInformation/TowerContainer/GridBuffs" unique_id=1398898825]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "[D]amage
+1 SP"
+icon = ExtResource("11_8eavf")
+icon_alignment = 1
+vertical_icon_alignment = 0
+
+[node name="Range" type="Button" parent="UI/TowerInformation/TowerContainer/GridBuffs" unique_id=121854122]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "[R]ange
+1 SP"
+icon = ExtResource("12_1qgh2")
+icon_alignment = 1
+vertical_icon_alignment = 0
+
+[node name="Wealth" type="Button" parent="UI/TowerInformation/TowerContainer/GridBuffs" unique_id=242110015]
+layout_mode = 2
+text = "[W]ealth
+1 SP"
+icon = ExtResource("13_2ss2x")
+icon_alignment = 1
+vertical_icon_alignment = 0
+
+[node name="TowerInfo" type="VBoxContainer" parent="UI/TowerInformation/TowerContainer" unique_id=315569220]
+layout_mode = 2
+
+[node name="TowerName" type="Label" parent="UI/TowerInformation/TowerContainer/TowerInfo" unique_id=409315809]
+unique_name_in_owner = true
+layout_mode = 2
+theme = ExtResource("2_puttd")
+text = "<Tower Name>"
+horizontal_alignment = 1
+
+[node name="TheStandardSeparator" type="HSeparator" parent="UI/TowerInformation/TowerContainer/TowerInfo" unique_id=1268835764]
+layout_mode = 2
+offset_transform_enabled = true
+theme = ExtResource("4_3j5vs")
+
+[node name="TowerDetails" type="VBoxContainer" parent="UI/TowerInformation/TowerContainer/TowerInfo" unique_id=1508502241]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="TowerLevel" type="Label" parent="UI/TowerInformation/TowerContainer/TowerInfo/TowerDetails" unique_id=1604861508]
+unique_name_in_owner = true
+layout_mode = 2
+theme = ExtResource("2_puttd")
+text = "Level 1 / 10"
+
+[node name="Stats" type="Label" parent="UI/TowerInformation/TowerContainer/TowerInfo/TowerDetails" unique_id=1708215333]
+unique_name_in_owner = true
+layout_mode = 2
+theme = ExtResource("2_puttd")
+text = "Damage / Speed / Range"
+
+[node name="UpgradeButton" type="Button" parent="UI/TowerInformation/TowerContainer/TowerInfo/TowerDetails" unique_id=1201102553]
+unique_name_in_owner = true
+layout_mode = 2
+theme = ExtResource("15_2ss2x")
+theme_override_font_sizes/font_size = 32
+text = "Upgrade ($150)"
