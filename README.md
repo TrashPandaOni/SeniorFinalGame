@@ -7,7 +7,7 @@ everything in GDScript / Assets in Aseprite
 - added files for game
 - game has one level for debugging
 - only two enemies are there for debugging
-- only two towers are usable for debugging
+- only three towers are bug free.
 - missing (listed in order of what needs to be done)
   - Profiles
   - Tutorial
@@ -17,4 +17,8 @@ everything in GDScript / Assets in Aseprite
     - Spread does not spread
     - Lightning does not show attack
   - buffs towers coded
+      - Damage tower is a flat number increase
+      - Range is a flat number increase
+      - Wealth gives a +1 to interest
+  - Interest needs to be added for Econ
   - Music/sfx needed   
