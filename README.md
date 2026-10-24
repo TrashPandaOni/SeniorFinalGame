@@ -12,6 +12,9 @@ everything in GDScript / Assets in Aseprite
   - Profiles
   - Tutorial
   - 4 basic levels
-  - linking of towers/enemies
+  - Debugging Freeze, Spread, Lightning Towers
+    - Freeze does not freeze
+    - Spread does not spread
+    - Lightning does not show attack
   - buffs towers coded
   - Music/sfx needed   
