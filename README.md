@@ -12,6 +12,8 @@ everything in GDScript / Assets in Aseprite
   - Profiles
   - Tutorial
   - 4 basic levels
+  - Path2D up/down needs to be fixed
+    - going up and down speeds up the enemies 
   - Debugging Freeze, Spread, Lightning Towers
     - Freeze does not freeze
     - Spread does not spread
