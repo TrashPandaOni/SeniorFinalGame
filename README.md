@@ -10,8 +10,11 @@ everything in GDScript / Assets in Aseprite
 - only three towers are bug free.
 - missing (listed in order of what needs to be done)
   - Profiles
+    - three profiles for multiple users on one pc
   - Tutorial
+    - simple boxes needed to explain what is going on
   - 4 basic levels
+    - one level or more needs multiple exits/entrances 
   - Path2D up/down needs to be fixed
     - going up and down speeds up the enemies 
   - Debugging Freeze, Spread, Lightning Towers
@@ -23,4 +26,6 @@ everything in GDScript / Assets in Aseprite
       - Range is a flat number increase
       - Wealth gives a +1 to interest
   - Interest needs to be added for Econ
-  - Music/sfx needed   
+    - percent increase on kill
+  - Music/sfx needed
+    - check arpwire
