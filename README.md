@@ -1,2 +1,17 @@
 # SeniorFinalGame
-Tower Defense game made in godot for my senior year in college 
+Tower Defense game made in Godot 4.7.2 for my senior year in college 
+
+everything in GDScript / Assets in Aseprite 
+
+# 10/23/2026
+- added files for game
+- game has one level for debugging
+- only two enemies are there for debugging
+- only two towers are usable for debugging
+- missing (listed in order of what needs to be done)
+  - Profiles
+  - Tutorial
+  - 4 basic levels
+  - linking of towers/enemies
+  - buffs towers coded
+  - Music/sfx needed   
