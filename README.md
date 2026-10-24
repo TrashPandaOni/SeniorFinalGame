@@ -26,6 +26,6 @@ everything in GDScript / Assets in Aseprite
       - Range is a flat number increase
       - Wealth gives a +1 to interest
   - Interest needs to be added for Econ
-    - percent increase on kill
+    - percent increase money gain on kill
   - Music/sfx needed
     - check arpwire
