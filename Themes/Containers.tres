@@ -1,0 +1,5 @@
+[gd_resource type="Theme" format=3 uid="uid://coohqpjm1555x"]
+
+[resource]
+GridContainer/constants/h_separation = 43
+VBoxContainer/constants/separation = 50

@@ -1,0 +1,27 @@
+[gd_resource type="Theme" format=3 uid="uid://e27moq4i484i"]
+
+[ext_resource type="Texture2D" uid="uid://v3bmk05omsk2" path="res://Assets/UiElements/buttonCheckSizeIncreaseOn.png" id="1_lxu2b"]
+[ext_resource type="Texture2D" uid="uid://dbpad3kmyaeo3" path="res://Assets/UiElements/buttonCheckSizeIncreaseOff.png" id="2_q0re0"]
+[ext_resource type="Texture2D" uid="uid://bx2vbxtqfm0ua" path="res://Assets/UiElements/grabber64px.png" id="3_q0re0"]
+[ext_resource type="Texture2D" uid="uid://b6in18di5r2nd" path="res://Assets/UiElements/grabberHighlight64px.png" id="4_h4aih"]
+[ext_resource type="Texture2D" uid="uid://ctqkfjuvdgxm3" path="res://Assets/UiElements/ticksSlider.png" id="5_q0re0"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ngkmt"]
+bg_color = Color(0, 0.5372549, 0.65882355, 0.6627451)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lxu2b"]
+bg_color = Color(0, 0.5372549, 0.65882355, 0.8862745)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ce3w2"]
+content_margin_top = 16.0
+content_margin_bottom = 16.0
+
+[resource]
+CheckButton/icons/checked = ExtResource("1_lxu2b")
+CheckButton/icons/unchecked = ExtResource("2_q0re0")
+HSlider/icons/grabber = ExtResource("3_q0re0")
+HSlider/icons/grabber_highlight = ExtResource("4_h4aih")
+HSlider/icons/tick = ExtResource("5_q0re0")
+HSlider/styles/grabber_area = SubResource("StyleBoxFlat_ngkmt")
+HSlider/styles/grabber_area_highlight = SubResource("StyleBoxFlat_lxu2b")
+HSlider/styles/slider = SubResource("StyleBoxFlat_ce3w2")
