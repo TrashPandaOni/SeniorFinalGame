@@ -8,6 +8,7 @@ signal died(special: int, reward: int)
 @export var reward := 10
 @export var special := 1
 
+
 var path: Path2D
 var distance := 0.0
 var health := 0
@@ -42,8 +43,6 @@ func _physics_process(delta: float) -> void:
 	global_position = path.to_global(path.curve.sample_baked(distance))
 	
 func take_damage(amount: int) -> void:
-	#print("[f", Engine.get_physics_frames(), "] enemy ", get_instance_id(), " takes ", amount, " | before: ", health)
-	#print(name, " takes ", amount, " | health before: ", health, " / ", max_hp)
 	health -= amount
 	$Health.value = amount
 	$Health.visible = health < max_hp
@@ -61,8 +60,8 @@ func apply_slow(factor: float, duration: float) -> void:
 	slow_factor = minf(slow_factor, factor) if slow_time > 0.0 else factor
 	slow_time = maxf(slow_time, duration)
 	
-func set_aura_slow(source: Node, factor: float) -> void:
+func set_slow(source: Node, factor: float) -> void:
 	aura_slows[source] = factor
 	
-func clear_aura_slow(source: Node) -> void:
+func clear_slow(source: Node) -> void:
 	aura_slows.erase(source)

@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://di0bvc2mhmwuq"]
+
+[ext_resource type="Texture2D" uid="uid://u0eircldobn3" path="res://Assets/Towers/RngUp.png" id="1_lgrb0"]
+[ext_resource type="Script" uid="uid://dm15vq3aiwf6r" path="res://Scripts/buffTowers.gd" id="1_urtx4"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_n1hfj"]
+size = Vector2(1, 1)
+
+[node name="rangeUp" type="Node2D" unique_id=1165499002]
+z_index = 1
+script = ExtResource("1_urtx4")
+tower_name = "Range Up"
+dmg_bonus = 0
+range_bonus = 35
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=758224119]
+texture = ExtResource("1_lgrb0")
+
+[node name="ClickArea" type="Area2D" parent="." unique_id=896004962]
+scale = Vector2(64, 64)
+
+[node name="Clickable" type="CollisionShape2D" parent="ClickArea" unique_id=618551656]
+shape = SubResource("RectangleShape2D_n1hfj")

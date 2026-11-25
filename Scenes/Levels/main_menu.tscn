@@ -5,6 +5,12 @@
 [ext_resource type="Script" uid="uid://4wsxt315xvmw" path="res://Scripts/MainMenu.gd" id="1_xg7my"]
 [ext_resource type="PackedScene" uid="uid://rsp0e5a4o6ht" path="res://Scenes/Levels/level_1.tscn" id="2_wmo1h"]
 [ext_resource type="Theme" uid="uid://e27moq4i484i" path="res://Themes/ButtonsAndSliders.tres" id="3_1ehe0"]
+[ext_resource type="PackedScene" uid="uid://u6fijsxkgwoe" path="res://Scenes/Levels/level_2.tscn" id="3_gnv55"]
+[ext_resource type="PackedScene" uid="uid://ckotecigqisiy" path="res://Scenes/Levels/level_3.tscn" id="4_b7svq"]
+[ext_resource type="PackedScene" uid="uid://bdhqt8co7wfeu" path="res://Scenes/Levels/level_4.tscn" id="5_wnywc"]
+[ext_resource type="PackedScene" uid="uid://b8mdgvvk58hfw" path="res://Scenes/Levels/level_5.tscn" id="6_6yab0"]
+[ext_resource type="PackedScene" uid="uid://b8gmrp7nfpsau" path="res://Scenes/Levels/tutorial.tscn" id="7_w64ul"]
+[ext_resource type="PackedScene" uid="uid://bo0ccsc0xcae4" path="res://Scenes/Ui/profiles.tscn" id="11_3o5t2"]
 
 [node name="MainMenu" type="Control" unique_id=1637959464]
 layout_mode = 3
@@ -15,7 +21,12 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_xg7my")
 level_scenes = Dictionary[String, PackedScene]({
-"Level1": ExtResource("2_wmo1h")
+"Level1": ExtResource("2_wmo1h"),
+"Level2": ExtResource("3_gnv55"),
+"Level3": ExtResource("4_b7svq"),
+"Level4": ExtResource("5_wnywc"),
+"Level5": ExtResource("6_6yab0"),
+"tutorialLevel": ExtResource("7_w64ul")
 })
 metadata/_edit_use_anchors_ = true
 
@@ -41,7 +52,7 @@ layout_mode = 2
 [node name="Label" type="Label" parent="MainMenu/VBoxContainer" unique_id=1522910502]
 layout_mode = 2
 theme_override_font_sizes/font_size = 64
-text = "Game Name"
+text = "Unnamed TD"
 horizontal_alignment = 1
 
 [node name="HSeparator3" type="HSeparator" parent="MainMenu/VBoxContainer" unique_id=1179273477]
@@ -77,6 +88,7 @@ action_mode = 0
 text = "Quit"
 
 [node name="Profile" type="Button" parent="." unique_id=676643814]
+unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
@@ -278,6 +290,9 @@ theme_override_font_sizes/font_size = 32
 text = "Level 5"
 icon_alignment = 1
 vertical_icon_alignment = 0
+
+[node name="profiles" parent="." unique_id=892678538 instance=ExtResource("11_3o5t2")]
+layout_mode = 1
 
 [connection signal="pressed" from="MainMenu/GridContainer/Options" to="MainMenu/GridContainer/Options" method="_on_pressed"]
 [connection signal="pressed" from="MainMenu/GridContainer/Quit" to="MainMenu/GridContainer/Quit" method="_on_pressed"]

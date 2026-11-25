@@ -10,7 +10,7 @@ func _ready() -> void:
 	%Quit.pressed.connect(quit)
 	
 func _unhandled_input(event: InputEvent) -> void:
-	if visible and event.is_action("ui_cancel"):
+	if visible and event.is_action_pressed("ui_cancel"):
 		get_viewport().set_input_as_handled()
 		resume()
 

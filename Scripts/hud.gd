@@ -3,7 +3,8 @@ extends CanvasLayer
 signal start_wave_pressed
 signal auto_start_toggled(enabled: bool)
 signal upgrade_pressed(tower)
-signal build_requested(Key: String)
+signal sell_pressed(tower)
+signal build_requested(key: String)
 
 var cash := 0
 var current_tower: Node = null
@@ -15,8 +16,10 @@ func _ready() -> void:
 	%WaveStart.pressed.connect(func(): start_wave_pressed.emit())
 	%Autowave.toggled.connect(func(on): auto_start_toggled.emit(on))
 	%UpgradeButton.pressed.connect(_on_upgrade_pressed)
-	for b in %GridTowers.get_children():
-		b.pressed.connect(func(): build_requested.emit(b.name.to_lower()))
+	%Sell.pressed.connect(_on_sell_pressed)
+	for grid in [%GridTowers, %GridBuffs]:
+		for b in grid.get_children():
+			b.pressed.connect(func(): build_requested.emit(b.name.to_lower()))
 	clear_tower()
 
 #stats
@@ -30,8 +33,18 @@ func update_player(new_cash: int, sp: int, lives: int) -> void:
 	%Health.text = "Health: %d" % lives
 	_refresh_upgrade_button()
 
+func update_interest(rate: float) -> void:
+	%Interest.text = "Interest: %.1f%%" % (rate * 100.0)
+
 func set_button_enabled(enabled: bool) -> void:
 	%WaveStart.disabled = not enabled 
+
+#for Tutorial
+func set_build_enabled(towers: bool, buffs: bool) -> void:
+	for b in %GridTowers.get_children():
+		b.disabled = not towers
+	for b in %GridBuffs.get_children():
+		b.disabled = not buffs 
 
 #nextwave
 func show_next_wave(next_wave: int, groups: Array) -> void:
@@ -57,6 +70,7 @@ func show_tower(tower: Node) -> void:
 	%TowerName.text = tower.tower_name
 	%TowerLevel.text = "Level %d / %d" % [tower.lvl, tower.max_level]
 	%Stats.text = tower.get_stats_text()
+	%Sell.text = "Sell ($%d)" % tower.get_sell_value()
 	%TowerDetails.visible = true
 	_refresh_upgrade_button()
 	
@@ -82,3 +96,7 @@ func _refresh_upgrade_button() -> void:
 func _on_upgrade_pressed() -> void:
 	if is_instance_valid(current_tower):
 		upgrade_pressed.emit(current_tower)
+
+func _on_sell_pressed() -> void:
+	if is_instance_valid(current_tower):
+		sell_pressed.emit(current_tower)

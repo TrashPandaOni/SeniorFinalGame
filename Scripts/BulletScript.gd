@@ -10,25 +10,26 @@ var turn_rate := 8.0
 var snap_distance := 120.0
 var retarget_range := 300.0
 var already_hit: Array = []
+var homing := true
 
 func _ready() -> void: 
 	body_entered.connect(_on_body_entered)
 	get_tree().create_timer(lifetime, false).timeout.connect(queue_free)
 	
 func _physics_process(delta: float) -> void:
-	if not is_instance_valid(target):
-		target = _find_new_target()
-	if is_instance_valid(target):
-		var to_target := target.global_position - global_position
-		var desired := to_target.normalized()
-		if to_target.length() < snap_distance:
-			direction =  desired
-		else: 
-			var max_turn := turn_rate * delta
-			direction = direction.rotated(clampf(direction.angle_to(desired), -max_turn, max_turn))
+	if homing:
+		if not is_instance_valid(target):
+			target = _find_new_target()
+		if is_instance_valid(target):
+			var to_target := target.global_position - global_position
+			var desired := to_target.normalized()
+			if to_target.length() < snap_distance and to_target.length() > 2.0:
+				direction = desired
+			else:
+				var max_turn := turn_rate * delta
+				direction = direction.rotated(clampf(direction.angle_to(desired), -max_turn, max_turn))
 	rotation = direction.angle()
 	global_position += direction * speed * delta
-		
 
 func _on_body_entered(body: Node) -> void:
 	#print("[f", Engine.get_physics_frames(), "] bullet ", get_instance_id(), " touched ", body.get_instance_id())

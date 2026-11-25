@@ -1,29 +1,37 @@
 extends Node2D
 
-@export var enemy_scene: PackedScene
-@export var Special_enemy_scene: PackedScene
-@export var enemy_icon: Texture2D
-@export var special_icon: Texture2D
+signal tower_placed(tower)
+signal tower_clicked(tower)
+signal wave_started(n: int)
+signal wave_cleared
+
 @export var tower_scenes: Dictionary[String, PackedScene]
+@export var streams: Array[EnemyStream] = []
 
 @export var total_waves := 20
-@export var base_enemies := 10
-@export var enemies_growth := 0.5
-@export var health_growth := 1.15
-@export var special_every := 5
-@export var special_start := 5
 @export var starting_lives := 20
 @export var starting_cash := 200
+@export var starting_interest := 0.01
+@export var wealth_step := 0.01
+@export var wealth_cost := 1
+@export var allow_endless := true
+@export var level_id = ""
+
+const GRID := 64.0
 
 var wave := 0
-var wave_size := 0
-var spawned := 0
 var wave_active := false
 var auto_start := false
 var endless := false
 var cash := 0
 var sp := 0
 var lives := 0
+var game_ended := false
+var interest := 0.0
+var cash_fraction := 0.0
+var paths: Array[Path2D] =[]
+var path_counter := 0
+var pending := 0
 
 var placing: PackedScene = null
 var ghost: Node2D = null
@@ -32,32 +40,32 @@ var occupied := {}
 func _ready() -> void:
 	lives = starting_lives
 	cash = starting_cash
+	interest = starting_interest
+	
+	for c in get_children():
+		if c is Path2D:
+			paths.append(c)
 	
 	$HUD.start_wave_pressed.connect(start_wave)
 	$HUD.auto_start_toggled.connect(_on_auto_start_toggled)
 	$HUD.upgrade_pressed.connect(_on_upgrade_pressed)
+	$HUD.sell_pressed.connect(_on_sell_pressed)
 	$HUD.build_requested.connect(_on_build_requested)
-	$SpawnTimer.timeout.connect(spawn_enemy)
+	$HUD.update_interest(interest)
+	$EndScreen.endless_chosen.connect(start_endless)
 	
 	$HUD.update_player(cash, sp, lives)
 	$HUD.update_wave(wave, total_waves)
 	update_wave_preview()
-	
+
 #wave
-func get_wave_size(w: int) -> int:
-	return base_enemies + int(w * enemies_growth)
-
-func is_special_wave(w: int) -> bool:
-	return w >= special_start and w % special_every == 0
-
 func update_wave_preview() -> void:
 	var next := wave + 1 
-	var size := get_wave_size(next)
 	var groups: Array = []
-	if Special_enemy_scene and is_special_wave(next):
-		groups.append({"icon": special_icon, "count": 1})	
-		size -= 1
-	groups.append({"icon": enemy_icon, "count": size})
+	for s in streams:
+		var n := s.count_for_wave(next)
+		if n > 0:
+			groups.append({"icon": s.icon, "count": n})
 	$HUD.show_next_wave(next, groups)
 
 #flow
@@ -65,52 +73,68 @@ func _on_auto_start_toggled(enabled: bool) -> void:
 	auto_start = enabled
 	if enabled and not wave_active:
 		start_wave()
-		
+
 func start_wave() -> void:
 	if wave_active:
 		return
 	wave_active = true
 	wave += 1
-	wave_size = get_wave_size(wave)
-	spawned = 0
+	wave_started.emit(wave)
+	pending = 0
+	for s in streams:
+		pending += s.count_for_wave(wave)
 	$HUD.set_button_enabled(false)
 	$HUD.update_wave(wave, total_waves)
 	update_wave_preview()
-	$SpawnTimer.start()
+	for s in streams:
+		var n := s.count_for_wave(wave)
+		if n > 0:
+			_run_streams(s, n)
+		if pending == 0:
+			end_wave()
 
-func spawn_enemy() -> void:
-	var scene := enemy_scene
-	if Special_enemy_scene and is_special_wave(wave) and spawned == wave_size - 1:
-		scene = Special_enemy_scene
-	var enemy = scene.instantiate()
-	enemy.path = $Path2D
-	enemy.max_hp = roundi(enemy.max_hp * pow(health_growth, wave - 1))
+func _run_streams(s: EnemyStream, count: int) -> void:
+	if s.start_delay > 0.0:
+		await get_tree().create_timer(s.start_delay, false).timeout
+	for i in count:
+		if not is_inside_tree() or game_ended:
+			return
+		spawn_enemy(s)
+		await get_tree().create_timer(s.interval, false).timeout
+
+func spawn_enemy(s: EnemyStream) -> void:
+	var p: Path2D
+	if s.path_index >= 0 and s.path_index < paths.size():
+		p = paths[s.path_index]
+	else:
+		p = paths[path_counter % paths.size()]
+		path_counter += 1
+	
+	var enemy = s.scene.instantiate()
+	enemy.path = p
+	enemy.max_hp = roundi(enemy.max_hp * pow(s.health_growth, wave - 1))
 	enemy.add_to_group("enemies")
 	enemy.died.connect(_on_enemy_died)
 	enemy.escaped.connect(_on_enemy_escaped)
 	enemy.tree_exited.connect(_check_wave_end, CONNECT_DEFERRED)
 	add_child(enemy)
-	
-	spawned += 1
-	if spawned >= wave_size:
-		$SpawnTimer.stop()
-		
+	pending -= 1
+
 func _check_wave_end() -> void:
 	if not is_inside_tree():
 		return
 	if not wave_active:
 		return
-	if not wave_active:
-		return
-	if spawned < wave_size:
+	if pending > 0:
 		return
 	if not get_tree().get_nodes_in_group("enemies").is_empty():
 		return
 	end_wave()
-	
+
 func end_wave() -> void:
 	await get_tree().create_timer(2.0, false).timeout
 	wave_active = false
+	wave_cleared.emit()
 	if wave >= total_waves and not endless:
 		level_won()
 		return
@@ -119,18 +143,23 @@ func end_wave() -> void:
 		start_wave()
 
 func level_won() -> void:
-	pass
-	
+	Profiles.complete_level(level_id)
+	$EndScreen.show_win(allow_endless)
+
 func start_endless() -> void:
 	endless = true
 	$HUD.set_button_enabled(true)
 
 func game_over() -> void:
-	$SpawnTimer.stop()
+	game_ended = true
+	$EndScreen.show_lose()
 
 #econ/lives
 func _on_enemy_died(gold_reward: int, sp_reward: int) -> void:
-	cash += gold_reward
+	var gain := gold_reward * (1.0 + interest) + cash_fraction
+	var whole := int(gain)
+	cash_fraction = gain - whole
+	cash += whole
 	sp += sp_reward
 	$HUD.update_player(cash, sp, lives)
 
@@ -154,8 +183,9 @@ func _on_upgrade_pressed(tower: Node) -> void:
 
 #TowerPlacement
 func _on_build_requested(key: String) -> void:
-	#Below is debug code to see if the tower is called
-	#print("build requested: ", key, " | In dictotionary: ", tower_scenes.has(key))
+	if key == "wealth":
+		buy_wealth()
+		return
 	cancel_placing()
 	placing = tower_scenes.get(key)
 	if placing == null:
@@ -164,25 +194,44 @@ func _on_build_requested(key: String) -> void:
 	ghost.preview = true
 	add_child(ghost)
 	ghost.show_range = true
-	
+
+func buy_wealth() -> void:
+	if sp < wealth_cost:
+		return
+	sp -= wealth_cost
+	interest += wealth_step
+	$HUD.update_player(cash, sp, lives)
+	$HUD.update_interest(interest)
+
 func _process(_delta: float) -> void:
 	if ghost == null:
 		return
 	var cell := _mouse_cell()
-	ghost.global_position = $WallLayer.to_global($WallLayer.map_to_local(cell))
+	ghost.global_position = _cell_center(cell)
 	if can_place(cell):
 		ghost.modulate = Color(0.6, 1.0, 0.6, 0.75)
 	else: 
 		ghost.modulate = Color(1.0, 0.5, 0.5, 0.75)
-		
+
 func _mouse_cell() -> Vector2i:
-	return $WallLayer.local_to_map($WallLayer.to_local(get_global_mouse_position()))
-	
+	return Vector2i((get_global_mouse_position() / GRID).floor()) 
+
+func _cell_center(cell: Vector2i) -> Vector2:
+	return (Vector2(cell) + Vector2(0.5, 0.5)) * GRID 
+
+func _has_wall(cell: Vector2i) -> bool:
+	var per := GRID / float($WallLayer.tile_set.tile_size.x)
+	var first: Vector2i = $WallLayer.local_to_map(($WallLayer.to_local(Vector2(cell) * GRID)))
+	for x in per:
+		for y in per:
+			@warning_ignore("integer_division", "narrowing_conversion")
+			if $WallLayer.get_cell_source_id(first + Vector2i(x, y)) != -1:
+				return true
+	return false
+
 func can_place(cell: Vector2i) -> bool:
-	if $WallLayer.get_cell_source_id(cell) == -1:
-		return false
-	return not occupied.has(cell)
-	
+	return _has_wall(cell) and not occupied.has(cell)
+
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel"):
 		get_viewport().set_input_as_handled()
@@ -209,14 +258,33 @@ func place_tower(cell: Vector2i) -> void:
 	if not can_place(cell):
 		return
 	var tower = placing.instantiate()
-	if cash < tower.cost:
+	tower.add_to_group("towers")
+	
+	var uses_sp: bool = tower is BuffTower
+	if (sp if uses_sp else cash) < tower.cost:
 		tower.free()
 		return
-	cash -= tower.cost
-	tower.global_position = $WallLayer.to_global($WallLayer.map_to_local(cell))
+	if uses_sp:
+		sp -= tower.cost
+	else: 
+		cash -= tower.cost
+	
+	tower.global_position = _cell_center(cell)
 	add_child(tower)
 	occupied[cell] = tower
 	tower.tree_exited.connect(func(): occupied.erase(cell))
 	tower.selected.connect($HUD.show_tower)
 	$HUD.update_player(cash, sp, lives)
 	cancel_placing()
+	
+	tower.selected.connect(func(t): tower_clicked.emit(t))
+	tower_placed.emit(tower)
+
+#Tower Sell
+func _on_sell_pressed(tower: Node) -> void:
+	if not is_instance_valid(tower):
+		return
+	cash += tower.get_sell_value()
+	$HUD.clear_tower()
+	tower.queue_free()
+	$HUD.update_player(cash, sp, lives)

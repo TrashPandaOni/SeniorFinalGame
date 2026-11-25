@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://bsiradknmrb63"]
+
+[ext_resource type="Script" uid="uid://dm15vq3aiwf6r" path="res://buffTowers.gd" id="1_madia"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_88iqg"]
+load_path = "res://.godot/imported/DmgUp.png-5bf457d9110a994991129ccd806b2051.ctex"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_n1hfj"]
+size = Vector2(1, 1)
+
+[node name="DmgBuff" type="Node2D" unique_id=1165499002]
+z_index = 1
+script = ExtResource("1_madia")
+tower_name = "Damage Up"
+dmg_bonus = 20
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=758224119]
+texture = SubResource("CompressedTexture2D_88iqg")
+
+[node name="ClickArea" type="Area2D" parent="." unique_id=896004962]
+scale = Vector2(64, 64)
+
+[node name="Clickable" type="CollisionShape2D" parent="ClickArea" unique_id=618551656]
+shape = SubResource("RectangleShape2D_n1hfj")

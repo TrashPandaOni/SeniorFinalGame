@@ -72,6 +72,7 @@ layout_mode = 2
 theme = ExtResource("4_3j5vs")
 
 [node name="Interest" type="Label" parent="UI/PlayerInformation/VBoxContainer" unique_id=1988995592]
+unique_name_in_owner = true
 layout_mode = 2
 theme = ExtResource("2_puttd")
 text = "Interest: 1%"
@@ -109,7 +110,7 @@ anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = 320.0
-offset_top = -232.0
+offset_top = -248.0
 offset_right = -320.0
 offset_bottom = -1.0
 grow_horizontal = 2
@@ -140,7 +141,8 @@ anchors_preset = 11
 anchor_left = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -320.0
+offset_left = -383.0
+offset_right = 0.5
 grow_horizontal = 0
 grow_vertical = 2
 theme = ExtResource("1_8vcfy")
@@ -192,7 +194,7 @@ vertical_icon_alignment = 0
 
 [node name="Lighting" type="Button" parent="UI/TowerInformation/TowerContainer/GridTowers" unique_id=10414225]
 layout_mode = 2
-text = "[L]ighting
+text = "[L]ightning
 $275"
 icon = ExtResource("8_ncsae")
 icon_alignment = 1
@@ -233,6 +235,7 @@ offset_transform_enabled = true
 theme = ExtResource("4_3j5vs")
 
 [node name="GridBuffs" type="GridContainer" parent="UI/TowerInformation/TowerContainer" unique_id=1069034643]
+unique_name_in_owner = true
 layout_mode = 2
 theme = ExtResource("2_3jfbl")
 columns = 3
@@ -294,9 +297,19 @@ layout_mode = 2
 theme = ExtResource("2_puttd")
 text = "Damage / Speed / Range"
 
-[node name="UpgradeButton" type="Button" parent="UI/TowerInformation/TowerContainer/TowerInfo/TowerDetails" unique_id=1201102553]
+[node name="UpgradeSell" type="GridContainer" parent="UI/TowerInformation/TowerContainer/TowerInfo/TowerDetails" unique_id=460457696]
+layout_mode = 2
+
+[node name="UpgradeButton" type="Button" parent="UI/TowerInformation/TowerContainer/TowerInfo/TowerDetails/UpgradeSell" unique_id=1201102553]
 unique_name_in_owner = true
 layout_mode = 2
 theme = ExtResource("15_2ss2x")
 theme_override_font_sizes/font_size = 32
 text = "Upgrade ($150)"
+
+[node name="Sell" type="Button" parent="UI/TowerInformation/TowerContainer/TowerInfo/TowerDetails/UpgradeSell" unique_id=165499415]
+unique_name_in_owner = true
+layout_mode = 2
+theme = ExtResource("15_2ss2x")
+theme_override_font_sizes/font_size = 32
+text = "Sell()"

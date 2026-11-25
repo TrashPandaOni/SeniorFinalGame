@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://bty52kv0byljd"]
+
+[ext_resource type="Script" uid="uid://brupldyx6hepp" path="res://Scripts/tutorial.gd" id="1_05lgu"]
+
+[node name="TutorialPopup" type="CanvasLayer" unique_id=1424421633]
+script = ExtResource("1_05lgu")
+
+[node name="Highlight" type="Panel" parent="." unique_id=944338501]
+unique_name_in_owner = true
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Box" type="PanelContainer" parent="." unique_id=1786437747]
+unique_name_in_owner = true
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -300.0
+offset_right = 300.0
+offset_bottom = 80.0
+grow_horizontal = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Box" unique_id=1632548788]
+layout_mode = 2
+
+[node name="Message" type="Label" parent="Box/VBoxContainer" unique_id=868267747]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(600, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+autowrap_mode = 3
+
+[node name="NextButton" type="Button" parent="Box/VBoxContainer" unique_id=980407322]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Next"

@@ -1,0 +1,77 @@
+[gd_scene format=3 uid="uid://cqa3ch33a01vo"]
+
+[ext_resource type="Theme" uid="uid://dn8f71twvmrxe" path="res://Themes/LabelAndUITheme.tres" id="1_0nbu2"]
+[ext_resource type="Script" uid="uid://clu2saikmcg6u" path="res://Scripts/end_win.gd" id="1_lstqd"]
+[ext_resource type="Theme" uid="uid://e27moq4i484i" path="res://Themes/ButtonsAndSliders.tres" id="2_lstqd"]
+
+[node name="EndScreen" type="CanvasLayer" unique_id=1769875115]
+layer = 11
+script = ExtResource("1_lstqd")
+main_menu_path = null
+
+[node name="Dim" type="ColorRect" parent="." unique_id=21608688]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -640.0
+offset_top = -538.0
+offset_right = 578.0
+offset_bottom = 324.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+color = Color(0, 0, 0, 0.3764706)
+
+[node name="CenterContainer" type="CenterContainer" parent="Dim" unique_id=1751307069]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -358.0625
+offset_top = -206.125
+offset_right = 358.0625
+offset_bottom = 206.125
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Dim/CenterContainer" unique_id=1158574382]
+layout_mode = 2
+
+[node name="message" type="Label" parent="Dim/CenterContainer/VBoxContainer" unique_id=939397059]
+unique_name_in_owner = true
+layout_mode = 2
+theme = ExtResource("1_0nbu2")
+theme_override_font_sizes/font_size = 64
+text = "<win/lose>"
+horizontal_alignment = 1
+
+[node name="GridContainer" type="GridContainer" parent="Dim/CenterContainer/VBoxContainer" unique_id=1884805648]
+layout_mode = 2
+columns = 3
+
+[node name="Return" type="Button" parent="Dim/CenterContainer/VBoxContainer/GridContainer" unique_id=80714157]
+unique_name_in_owner = true
+layout_mode = 2
+theme = ExtResource("2_lstqd")
+theme_override_font_sizes/font_size = 64
+text = "Return?"
+
+[node name="Retry" type="Button" parent="Dim/CenterContainer/VBoxContainer/GridContainer" unique_id=105075644]
+unique_name_in_owner = true
+layout_mode = 2
+theme = ExtResource("2_lstqd")
+theme_override_font_sizes/font_size = 64
+text = "Again?"
+
+[node name="Endless" type="Button" parent="Dim/CenterContainer/VBoxContainer/GridContainer" unique_id=1708390903]
+unique_name_in_owner = true
+layout_mode = 2
+theme = ExtResource("2_lstqd")
+theme_override_font_sizes/font_size = 64
+text = "Endless?"

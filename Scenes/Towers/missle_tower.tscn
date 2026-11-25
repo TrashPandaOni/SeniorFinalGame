@@ -14,10 +14,13 @@ size = Vector2(1, 1)
 script = ExtResource("1_nnn6r")
 tower_name = "Missle"
 tower_bullet = ExtResource("2_ratk3")
+cost = 300
 dmg = 50
+atk_range = 250
 atkspeed = 5.0
 bullet_count = 1
 pierce = 0
+upgrade_cost = 150
 upgrade_range = false
 
 [node name="Sprite" type="Sprite2D" parent="." unique_id=758224119]

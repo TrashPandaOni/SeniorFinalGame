@@ -12,7 +12,7 @@ collision_layer = 2
 collision_mask = 0
 script = ExtResource("1_po877")
 speed = 50.0
-max_hp = 100
+max_hp = 50
 reward = 20
 special = 0
 

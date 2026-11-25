@@ -27,3 +27,5 @@ scale = Vector2(64, 64)
 
 [node name="Clickable" type="CollisionShape2D" parent="ClickArea" unique_id=658264477]
 shape = SubResource("RectangleShape2D_y0kfx")
+
+[node name="ShotTimer" type="Timer" parent="." unique_id=1570234809]

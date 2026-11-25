@@ -11,7 +11,7 @@ func _shoot() -> void:
 	
 	var current: Node2D = targets[0]
 	var already_hit: Array = []
-	var points: Array = []
+	var points: Array = [global_position]
 	var hit_dmg := float(dmg)
 	
 	for i in chain_count:
@@ -41,8 +41,9 @@ func _find_next(from: Node2D, already_hit: Array) -> Node2D:
 func _draw_bolt(points: Array) -> void:
 	var line := Line2D.new()
 	line.width = 3.0
-	line.default_color = Color("92b6fcff")
+	line.default_color = Color("92b6fc")  
 	line.top_level = true
+	line.z_index = 10
 	add_child(line)
 	line.global_position = Vector2.ZERO
 	for p in points:

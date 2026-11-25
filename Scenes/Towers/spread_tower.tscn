@@ -14,7 +14,9 @@ size = Vector2(1, 1)
 script = ExtResource("1_nsrgh")
 tower_name = "Spread"
 tower_bullet = ExtResource("2_12v41")
+dmg = 5
 atkspeed = 1.0
+bullet_homing = false
 
 [node name="Sprite" type="Sprite2D" parent="." unique_id=406739252]
 texture = ExtResource("2_i8tc2")
